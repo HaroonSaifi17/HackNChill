@@ -1,104 +1,75 @@
 import "./Hero.css";
 import React, { useState } from "react";
 import RegisterNow from "./registerNow/RegisterNow.jsx";
-import HeroTimer from "./timer/HeroTimer.jsx";
-
-const RegisterButton = () => (
-  // <button className={"cta flex"}>
-  //   <span className="hover-underline-animation">Register with Devfolio</span>
-  //   <svg
-  //     id="arrow-horizontal"
-  //     fill={"white"}
-  //     xmlns="http://www.w3.org/2000/svg"
-  //     width="30"
-  //     height="10"
-  //     viewBox="0 0 46 16"
-  //   >
-  //     <path
-  //       id="Path_10"
-  //       data-name="Path 10"
-  //       d="M8,0,6.545,1.455l5.506,5.506H-30V9.039H12.052L6.545,14.545,8,16l8-8Z"
-  //       transform="translate(30)"
-  //     ></path>
-  //   </svg>
-  // </button>
-  <div
-    className="apply-button"
-    data-hackathon-slug="hacknchill-1"
-    data-button-theme="dark-inverted"
-    style={{ height: "44px", width: "312px" }}
-  ></div>
-);
-
 function Hero() {
   const [navStatus, setNavStatus] = useState(false);
   React.useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://apply.devfolio.co/v2/sdk.js";
-    script.async = true;
-    script.defer = true;
-    document.body.appendChild(script);
-    return () => {
-      document.body.removeChild(script);
+    if (!navStatus) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const close = () => setNavStatus(false);
+    const onKey = (event) => {
+      if (event.key === "Escape") close();
     };
-  }, []);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [navStatus]);
 
-  const toggleNav = () => {
-    setNavStatus(!navStatus);
-    if (!navStatus && window.innerWidth <= 770) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-  };
+  const closeNav = () => setNavStatus(false);
 
   return (
       <>
         <div className="flex gap-4 px-[5vw] w-full justify-end py-3 text-white absolute top-0 left-0 text-xl">
           <div
               className={`max-md:fixed max-md:w-[60vw] max-md:text-lg flex-1 z-10 max-md:h-full max-md:bg-[#1a1a1a] max-md:flex-col items-center max-md:justify-center max-md:shadow flex gap-4 justify-between duration-100 max-md:top-0 ${
-                  navStatus ? "right-0" : "-right-[60vw]"
+                  navStatus ? "right-0" : "-right-[60vw] max-md:invisible"
               }`}
           >
             <a
                 className="hover:scale-[1.1] duration-500 "
-                onClick={toggleNav}
+                onClick={closeNav}
                 href="#home"
             >
               Home
             </a>
             <a
                 className="hover:scale-[1.1] duration-500 "
-                onClick={toggleNav}
+                onClick={closeNav}
                 href="#theme"
             >
               Theme
             </a>
             <a
                 className="hover:scale-[1.1] duration-500 "
-                onClick={toggleNav}
+                onClick={closeNav}
                 href="#event"
             >
               Event
             </a>
             <a
                 className="hover:scale-[1.1] duration-500 "
-                onClick={toggleNav}
+                onClick={closeNav}
                 href="#sponsor"
             >
               Sponsor
             </a>
             <a
                 className="hover:scale-[1.1] duration-500 "
-                onClick={toggleNav}
+                onClick={closeNav}
                 href="#help"
             >
               FAQs
             </a>
           </div>
           <div className="md:ml-[-18px]">
-            <a
-                onClick={toggleNav}
+            <button type="button" aria-label="Navigation menu" aria-expanded={navStatus}
+                onClick={() => setNavStatus(!navStatus)}
                 className="hidden max-md:flex  items-center z-10  relative"
             >
               <div className="w-10  flex flex-col justify-center gap-2 items-end">
@@ -120,7 +91,7 @@ function Hero() {
                     }`}
                 ></div>
               </div>
-            </a>
+            </button>
           </div>
         </div>
         <div id="home" className="bg-wpr overflow-hidden relative md:mt-16">

@@ -1,28 +1,20 @@
 # HackNChill
 
-## Installation
+![React](https://img.shields.io/badge/React-17425B?style=flat) ![Vite](https://img.shields.io/badge/Vite-16685F?style=flat) ![Bun](https://img.shields.io/badge/Bun-474779?style=flat)
 
-To get started, follow these steps:
+An event site with hackathon themes, a timeline, partners and frequently asked questions.
 
-1. Clone this repository to your local machine.
+![HackNChill preview](docs/preview.jpg)
 
-```bash
-git clone https://github.com/haroonsaifi17/HackNChill.git && cd HackNChill
+## Getting started
+
+Use Bun 1.5 and Node.js 22.12 or newer.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-2. Install project dependencies using npm
+Open http://localhost:5173. Update sections in `src/component/` and page order in `src/pages/home/Home.jsx`.
 
-```bash
-npm install
-```
-
-## Usage
-
-To run the app, use the following command:
-
-```bash
-npm run dev
-```
-
-The app will be accessible at [http://localhost:5173](http://localhost:5173).
-
+Run `bun run build` to create a production build.
